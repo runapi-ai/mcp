@@ -131,12 +131,12 @@ describe("catalog tool handlers", () => {
   });
 
   it("marks multi-endpoint model info as ambiguous without service and action", async () => {
-    const result = await getModelInfoHandler("suno-v4", pricingClient([
-      {service: "suno", action: "text_to_music", model: "suno-v4", unit_price_cents: 12}
+    const result = await getModelInfoHandler("suno-v6", pricingClient([
+      {service: "suno", action: "text_to_music", model: "suno-v6", unit_price_cents: 12}
     ]));
 
     expect(result).toMatchObject({
-      model: "suno-v4",
+      model: "suno-v6",
       ambiguous: true
     });
     expect("matches" in result ? result.matches : []).toEqual(
@@ -157,11 +157,11 @@ describe("catalog tool handlers", () => {
     const result = await getModelInfoHandler({
       service: "suno",
       action: "text_to_music",
-      model: "suno-v4"
-    }, pricingClient([{service: "suno", action: "text_to_music", model: "suno-v4", unit_price_cents: 12}]));
+      model: "suno-v6"
+    }, pricingClient([{service: "suno", action: "text_to_music", model: "suno-v6", unit_price_cents: 12}]));
 
     expect(result).toMatchObject({
-      model: "suno-v4",
+      model: "suno-v6",
       service: "suno",
       action: "text_to_music"
     });
@@ -188,11 +188,11 @@ describe("catalog tool handlers", () => {
     const result = await getModelInfoHandler({
       service: "suno",
       action: "text_to_video",
-      model: "suno-v4"
+      model: "suno-v6"
     });
 
     expect(result).toMatchObject({
-      error: "Unsupported RunAPI model/action combination: suno/text_to_video with model suno-v4"
+      error: "Unsupported RunAPI model/action combination: suno/text_to_video with model suno-v6"
     });
   });
 
@@ -238,14 +238,20 @@ describe("catalog tool handlers", () => {
           {
             id: "prm_123",
             title: "Logo prompt",
-            prompt: "Minimal logo prompt",
+            prompt: "Minimal logo for a young woman",
+            template: "Minimal logo for a {argument name=\"subject\" default=\"young woman\"}",
+            variables: [{name: "subject", default: "young woman"}],
             modality: "image",
             category: "Branding",
+            categories: {use: ["social-media-post"], style: [], subject: ["portrait-selfie"]},
             tags: ["Logo"],
             media: [
-              {role: "preview", modality: "image", media_type: "image/jpeg", url: "https://img.example.test/logo-cover.jpg", alt_text: null},
-              {role: "example_output", modality: "image", media_type: "image/png", url: "https://img.example.test/logo.png", alt_text: "Logo result"}
+              {role: "preview", modality: "image", media_type: "image/jpeg", url: "https://img.example.test/logo-cover.jpg", alt_text: null, width: 768, height: 1024},
+              {role: "example_output", modality: "image", media_type: "image/png", url: "https://img.example.test/logo.png", alt_text: "Logo result", width: null, height: null}
             ],
+            preview_url: "https://img.example.test/logo-cover.jpg",
+            preview_width: 768,
+            preview_height: 1024,
             eligible_endpoints: [
               {service: "flux-kontext", action: "text_to_image", model: "flux-kontext-pro", path: "/api/v1/flux-kontext/text_to_image"}
             ]
@@ -267,12 +273,18 @@ describe("catalog tool handlers", () => {
         {
           id: "prm_123",
           title: "Logo prompt",
-          prompt: "Minimal logo prompt",
+          prompt: "Minimal logo for a young woman",
+          template: "Minimal logo for a {argument name=\"subject\" default=\"young woman\"}",
+          variables: [{name: "subject", default: "young woman"}],
           category: "Branding",
+          categories: {use: ["social-media-post"], style: [], subject: ["portrait-selfie"]},
           tags: ["Logo"],
+          preview_url: "https://img.example.test/logo-cover.jpg",
+          preview_width: 768,
+          preview_height: 1024,
           media: [
-            {role: "preview", modality: "image", media_type: "image/jpeg", url: "https://img.example.test/logo-cover.jpg", alt_text: null},
-            {role: "example_output", modality: "image", media_type: "image/png", url: "https://img.example.test/logo.png", alt_text: "Logo result"}
+            {role: "preview", modality: "image", media_type: "image/jpeg", url: "https://img.example.test/logo-cover.jpg", alt_text: null, width: 768, height: 1024},
+            {role: "example_output", modality: "image", media_type: "image/png", url: "https://img.example.test/logo.png", alt_text: "Logo result", width: null, height: null}
           ],
           endpoints: [{service: "flux-kontext", action: "text_to_image", model: "flux-kontext-pro"}]
         }
@@ -289,6 +301,30 @@ describe("catalog tool handlers", () => {
 
     expect(result).toMatchObject({
       error: "Prompt API unavailable: network"
+    });
+  });
+
+  it("preserves non-template prompt text while returning an empty variable list", async () => {
+    const result = await searchPromptsHandler({}, {
+      searchPrompts: vi.fn(async () => ({
+        prompts: [{
+          id: "prm_plain",
+          title: "Plain prompt",
+          prompt: "A quiet mountain lake",
+          template: "A quiet mountain lake",
+          variables: [],
+          eligible_endpoints: []
+        }],
+        pagination: {page: 1, per_page: 20, total: 1, pages: 1}
+      }))
+    });
+
+    expect(result).toMatchObject({
+      prompts: [{
+        prompt: "A quiet mountain lake",
+        template: "A quiet mountain lake",
+        variables: []
+      }]
     });
   });
 });

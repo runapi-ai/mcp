@@ -78,7 +78,7 @@ npx @runapi.ai/mcp init windsurf
 npx @runapi.ai/mcp init roo
 ```
 
-免费目录工具登录前即可使用。
+目录工具（含免费限流的 `search_prompts`）登录前即可使用。
 创建任务、查询任务和查询余额时，让助手调用 `login` tool。它会打开浏览器登录，并把凭据保存到 `~/.config/runapi/config.json`，也就是 `runapi login` 使用的同一个文件。
 无浏览器或 CI 环境仍然可以在启动 MCP Host 前设置 `RUNAPI_API_KEY`。
 
@@ -92,7 +92,7 @@ npx @runapi.ai/mcp init roo
 | `get_model_info` | 否 | 返回某个模型 slug 的 service、action、modality、输入约束和价格快照。模型出现在多个 endpoint 时，带上 `service` + `action` 精确查询。 |
 | `list_actions` | 否 | 按 modality 分组列出 endpoint action 名称。 |
 | `check_pricing` | 否 | 查询 `service` + `action` + `model` 组合的价格快照。 |
-| `search_prompts` | 否 | 按 `modality`、`category`、`tags`、`q`、`model`、`featured` 和分页搜索可复用 prompt 示例。每条 prompt 返回 `media`：审核通过的示例图片（包括视频 prompt 的封面图）。示例视频和参考图暂不返回。 |
+| `search_prompts` | 可选 | 按自然语言 `q`（支持跨语言语义与全文相关度排序，默认 `sort: "relevance"`，可选 `sort: "newest"`）、`modality`、`category`（词表 slug 或已弃用的旧值）、`tags`、`has_image`、`runnable_by`（兼容别名 `model`）和分页搜索可复用 prompt 示例。每条结果返回填好默认变量的 `prompt`、原始 `template`、按出现顺序排列的 `variables`（含 `name` 和 `default`）、分组的 `categories`（`use`、`style`、`subject`）、审核通过的示例图片 `media` 以及附带可直接调用 `request_example` 的 `endpoints`。免费按额度限流：无 key 每天 20 次（每次最多 10 条），带 API key 每天 200 次（每次最多 50 条），已充值账户每天 10,000 次（每次最多 100 条）。示例视频和参考图暂不返回。 |
 | `login` | 否 | 打开浏览器登录，并把 RunAPI 凭据保存到共享本地配置。 |
 | `create_task` | 是 | 使用调用方生成的必填 `idempotency_key` 创建媒体任务；默认等待完成，也可用 `wait: false` 立即返回。 |
 | `get_task` | 是 | 查询已有媒体任务的状态和最新 payload。 |
@@ -125,9 +125,9 @@ RunAPI 有哪些图片模型？
 
 预期行为：
 
-1. 调用 `search_prompts`，传入 `modality: "image"` 和 `q: "logo"`。
-2. 总结返回的 title、prompt text、model slug、category、tags 和示例图片地址。
-3. 创建任务前，先用 `get_model_info` 检查选中模型的参数约束。
+1. 调用 `search_prompts`，传入 `modality: "image"`、`q: "logo"`、`has_image: true` 以及可选的 `runnable_by`。
+2. 总结返回的 title、已填默认值的 prompt text、可编辑的 template 和 variables、categories、tags、示例图片地址及 `endpoints[].request_example`。
+3. 可直接将选中的 `endpoints[].request_example` 传入 `create_task`（或先替换 `variables` 再生成）。
 
 ### 查看模型参数
 
@@ -227,7 +227,7 @@ MCP Embedded Catalog 来自 RunAPI 的 contract 快照。
 2. 调用 `check_pricing`，传入 `service`、`action` 和 `model`。
 3. 展示返回的价格快照，或链接到 [runapi.ai/pricing](https://runapi.ai/pricing)。
 
-免费目录工具不会创建任务，也不会消耗余额。
+目录工具不会创建任务；`search_prompts` 免费按额度限流（无 key 每天 20 次、带 API key 每天 200 次、已充值账户每天 10,000 次）。Hosted MCP 使用账户凭据，享受对应档位的免费日额。
 
 ---
 
@@ -297,7 +297,7 @@ Server 按以下顺序读取配置：
 
 1. `RUNAPI_API_KEY` 环境变量，适合无浏览器和 CI 环境
 2. `~/.config/runapi/config.json`，由 MCP `login` tool 或 `runapi login` 创建
-3. 无 key，仅允许免费目录工具
+3. 无 key，仍可使用目录工具和小额匿名 prompt 搜索额度
 
 配置文件通常由登录流程管理。无浏览器环境预置配置时可以使用：
 

@@ -15,7 +15,7 @@ describe("init", () => {
   it("writes Claude MCP config", async () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "runapi-mcp-"));
     process.chdir(dir);
-    vi.spyOn(console, "log").mockImplementation(() => undefined);
+    const log = vi.spyOn(console, "log").mockImplementation(() => undefined);
 
     await runInit(["claude"]);
 
@@ -24,6 +24,13 @@ describe("init", () => {
       command: "npx",
       args: ["-y", "@runapi.ai/mcp"]
     });
+    const output = log.mock.calls.flat().join("\n");
+    expect(output).not.toContain("prompt search) work before sign-in");
+    expect(output).not.toContain("billed per prompt");
+    expect(output).toContain("free with rate limits");
+    expect(output).toContain("20/day anonymous");
+    expect(output).toContain("200/day with a free API key");
+    expect(output).toContain("10,000/day for topped-up accounts");
   });
 
   it.each([

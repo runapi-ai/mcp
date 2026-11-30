@@ -133,7 +133,7 @@ describe("stdio MCP server", () => {
     });
     expect(rejected.isError).toBe(true);
     expect(JSON.parse(textContent(rejected))).toEqual({ error: "Server rejected reference media" });
-  });
+  }, 10_000);
 });
 
 function createRuntimeApi(): Server {

@@ -50,7 +50,7 @@ export async function runInit(args: string[]) {
   console.log();
   console.log("Next steps:");
   console.log(`  1. Restart ${platformName(platform)} so it loads the RunAPI MCP server.`);
-  console.log("  2. Free tools (model browsing, pricing, prompt search) work before sign-in.");
+  console.log("  2. Catalog tools (model browsing, pricing) work before sign-in; prompt search is free with rate limits (20/day anonymous, 200/day with a free API key, 10,000/day for topped-up accounts).");
   console.log("  3. For task creation, task status, or balance, ask your assistant to call the RunAPI login tool.");
   console.log("     The login flow opens a browser and saves credentials to ~/.config/runapi/config.json.");
   console.log("     Terminal users can run `runapi login`; headless hosts can set RUNAPI_API_KEY.");

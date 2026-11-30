@@ -10,7 +10,7 @@ Guide the user through local RunAPI MCP configuration.
 
 ## Instructions
 
-1. Explain that free catalog tools work without a key.
+1. Explain that catalog tools work without a key; prompt search is free with rate limits (20 requests/day anonymous, 200/day with a free API key, and 10,000/day for topped-up accounts).
 2. Explain that `create_task`, `get_task`, and `check_balance` require RunAPI sign-in.
 3. For interactive MCP hosts, tell the user you can call the RunAPI `login` tool to open browser login and save credentials to `~/.config/runapi/config.json`.
 4. If the user is in a terminal instead of an MCP host, suggest:

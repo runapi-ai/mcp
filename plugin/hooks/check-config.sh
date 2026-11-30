@@ -16,7 +16,7 @@ if has_env_config || has_file_config; then
 fi
 
 cat <<'EOF'
-RunAPI plugin loaded. Free catalog and prompt search tools are available now.
+RunAPI plugin loaded. Catalog tools are available now; prompt search is free with rate limits (20/day anonymous; higher with a key).
 
 To generate images, videos, music, or audio:
   1. Ask Claude Code to call the RunAPI login tool for browser login

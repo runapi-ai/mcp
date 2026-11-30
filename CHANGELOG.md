@@ -1,5 +1,49 @@
 # Changelog
 
+## [v0.18.0](https://github.com/runapi-ai/mcp/releases/tag/v0.18.0) - 2026-11-30
+
+### Added
+- `search_prompts` now returns each Prompt's approved example images in `media`, including the cover image of a video Prompt. Example videos and reference images are not returned.
+- `search_prompts` now returns recorded width and height for RunAPI-hosted Prompt covers in `media` and beside `preview_url`; other images remain nullable.
+- Support nano-banana-2.1 for single-image generation and editing at 1K, 2K, and 4K.
+- Expose Muse Video text-to-video and image-to-video endpoints through the MCP catalog.
+- Add optional server metadata and branded icons for Hosted MCP connectors.
+- `search_prompts` now returns grouped prompt categories under `use`, `style`, and `subject`, and accepts a vocabulary slug or deprecated previous value for `category`.
+- Add GPT Image 2.6 text-to-image and image editing models and request fields to the aggregate API contract.
+- Support the three public Seedream 5.5 model IDs, output resolution and background controls, and layer decomposition image limits and text recognition.
+- Add KIE image and video upscaling tools with request schemas and task polling.
+- Add MiniMax H3 text-to-image and image editing with typed image results.
+- Expose Flash 1.2 generation and continuation through the embedded contract.
+- Add Nemotron 3.5 speech-to-text task creation and result retrieval.
+- Add Suno Speech generation from a description or an exact script with asynchronous task retrieval.
+- Support Seedance 2.5 Flash with frame and audio-only references and explicit reference task types.
+- Support Kling 4.0 standard, series, ecommerce, and webpage images with ordered image results.
+- Expose LTX Video text, image, and audio-to-video tools through the aggregate MCP contract.
+- Expose 4k output resolution for Seedance 2.5, with H.265 (HEVC) 10-bit output.
+- Expose `sort`, `has_image`, and `runnable_by` parameters in `search_prompts` and return `endpoints[].request_example` ready for `create_task`.
+
+### Changed
+- Add Kling 4.0 keyframe and reference-to-video actions to the aggregate MCP contract.
+- Require Zod 4.6.6 or newer for the Hosted MCP runtime and drop Zod 3.x, which has no patch for GHSA-mrhx-c7xc-m3w5.
+- Update Hosted MCP body-parser to 2.4.0 and fast-uri to 3.1.9.
+- Update MCP dependency locks for proxy-addr 2.0.8, ip-address 10.7.5, and body-parser 2.4.0.
+- Refresh MCP dependency locks to versions without known high or critical advisories while retaining prior security updates.
+- Update Hosted MCP vitest and @vitest/mocker from 4.1.10 to 4.1.12 for security maintenance.
+- Update @hono/node-server from 1.19.14 to 2.1.5 in the Hosted MCP and MCP root locks for GHSA-rmxm-3fg6-px4f.
+- Bind Hosted MCP credential verification and task requests to a fresh edge-derived client IP assertion and return the documented IP allowlist error.
+- Accept omitted and empty Producer prompt and lyrics values while retaining the instrumental lyrics validation.
+- Make the Suno add-samples start_seconds argument optional and default it to 0 seconds in the Hosted MCP contract.
+- Expose Kling V3 Omni image-to-video custom multi-shot fields, conditional prompt validation, and fixed aspect ratios in the aggregate MCP contract.
+- Explain that prompt search has an anonymous quota without a key and bills returned prompts with a topped-up key.
+- `search_prompts` now returns prompt text with default argument values filled in, plus the original `template` and ordered `variables` for editing.
+- The nano-banana-edit edit_image contract now accepts 1 to 10 source_image_urls, matching the service limit.
+- Expose only the Suno V6 model family (`suno-v6`, `suno-v6-mini`, `suno-v6-wild`) in the aggregate MCP contract and catalog examples.
+- Update search_prompts descriptions, server instructions, and READMEs to reflect free tiered rate limits instead of per-prompt billing.
+
+### Fixed
+- Require a nonempty dialogue array whose turns contain text and voice, matching the ElevenLabs text-to-dialogue API contract.
+
+
 ## [v0.17.0](https://github.com/runapi-ai/mcp/releases/tag/v0.17.0) - 2026-10-29
 
 ### Added

@@ -94,7 +94,7 @@ npx @runapi.ai/mcp init windsurf
 npx @runapi.ai/mcp init roo
 ```
 
-Free catalog tools work before sign-in.
+Catalog tools (including `search_prompts`, free with rate limits) work before sign-in.
 For task creation, task status, and balance checks, ask your assistant to call the `login` tool. It opens a browser login and saves credentials to `~/.config/runapi/config.json`, the same file used by `runapi login`.
 Headless and CI hosts can still set `RUNAPI_API_KEY` before starting the MCP host.
 
@@ -108,13 +108,13 @@ Headless and CI hosts can still set `RUNAPI_API_KEY` before starting the MCP hos
 | `get_model_info` | No | Return service, action, modality, input constraints, and current runtime pricing for a model slug. Use `service` + `action` when a model appears in multiple endpoints. |
 | `list_actions` | No | Group endpoint action names by modality. |
 | `check_pricing` | No | Return current runtime pricing for a `service` + `action` + `model` combination. |
-| `search_prompts` | No | Search reusable prompt examples by `modality`, `category`, `tags`, `q`, `model`, `featured`, and pagination. Each prompt returns `media`: its approved example images, including the cover image of a video prompt. Example videos and reference images are not returned yet. |
+| `search_prompts` | Optional | Search reusable prompt examples by natural-language `q` (cross-language semantic and full-text relevance by default, or `sort: "newest"`), `modality`, `category` (a vocabulary slug or deprecated legacy value), `tags`, `has_image`, `runnable_by` (or compatibility alias `model`), and pagination. Each result returns `prompt` with default argument values filled in, the original `template`, ordered `variables` with `name` and `default`, grouped `categories` (`use`, `style`, `subject`), `media` with approved example images, and `endpoints` with ready-to-call `request_example` bodies. Free with rate limits: 20 requests/day without a key (up to 10 per call), 200 requests/day with an API key (up to 50 per call), and 10,000 requests/day for topped-up accounts (up to 100 per call). Example videos and reference images are not returned yet. |
 | `login` | No | Start browser login and save RunAPI credentials to shared local config. |
 | `create_task` | Yes | Create a media task with a required caller-generated `idempotency_key`; wait for completion by default or return immediately with `wait: false`. |
 | `get_task` | Yes | Fetch status and latest payload for an existing media task. |
 | `check_balance` | Yes | Return account balance and spending metrics. |
 
-The catalog, pricing, and prompt search tools are designed for funnel-top discovery inside coding tools.
+The catalog, pricing, and prompt search tools are designed for funnel-top discovery inside coding tools. `search_prompts` is free with rate limits across anonymous, registered, and topped-up accounts.
 The task and balance tools are designed for authenticated workflows.
 
 ---
@@ -144,9 +144,9 @@ Find image prompt examples for a logo.
 
 Expected behavior:
 
-1. The assistant calls `search_prompts` with `modality: "image"` and `q: "logo"`.
-2. It summarizes returned titles, prompt text, model slugs, categories, tags, and example image URLs.
-3. It uses the selected prompt with `get_model_info` before creating a task.
+1. The assistant calls `search_prompts` with `modality: "image"`, `q: "logo"`, `has_image: true`, and optional `runnable_by`.
+2. It summarizes returned titles, resolved prompt text, editable templates and variables, categories, tags, example image URLs, and runnable `endpoints[].request_example` payloads.
+3. It can pass a selected `endpoints[].request_example` directly to `create_task` (or customize `variables` first).
 
 ### Inspect A Model
 
@@ -246,7 +246,7 @@ Useful flows:
 2. Call `check_pricing` with `service`, `action`, and `model`.
 3. Show the returned current price or link to [runapi.ai/pricing](https://runapi.ai/pricing).
 
-Free catalog tools do not create tasks and do not consume account balance.
+Catalog tools do not create tasks. Prompt search is free with rate limits (20 requests/day anonymous, 200/day with a free API key, 10,000/day for topped-up accounts).
 
 ---
 
@@ -330,7 +330,7 @@ The server reads configuration in this order:
 
 1. `RUNAPI_API_KEY` environment variable, useful for headless and CI hosts
 2. `~/.config/runapi/config.json`, created by the MCP `login` tool or `runapi login`
-3. No key, which still allows free catalog tools
+3. No key, which still allows catalog tools and a small anonymous prompt-search quota
 
 The config file is normally managed by login. A pre-provisioned headless config can use:
 

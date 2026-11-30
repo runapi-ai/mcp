@@ -190,10 +190,16 @@ function promptSummary(prompt: RunApiPrompt) {
     id: prompt.id,
     title: prompt.title,
     prompt: prompt.prompt,
+    template: prompt.template,
+    variables: prompt.variables,
     negative_prompt: prompt.negative_prompt,
     modality: prompt.modality,
     category: prompt.category,
+    categories: prompt.categories,
     tags: prompt.tags || [],
+    preview_url: prompt.preview_url,
+    preview_width: prompt.preview_width,
+    preview_height: prompt.preview_height,
     media: prompt.media || [],
     endpoints: prompt.eligible_endpoints || []
   };

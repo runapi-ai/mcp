@@ -32,9 +32,9 @@ describe("contract helpers", () => {
   });
 
   it("finds service/action/model combinations", () => {
-    const model = findModelForAction("suno", "text_to_music", "suno-v5");
+    const model = findModelForAction("suno", "text_to_music", "suno-v6");
 
-    expect(model?.model).toBe("suno-v5");
+    expect(model?.model).toBe("suno-v6");
     expect(model?.fields).toBeTypeOf("object");
   });
 

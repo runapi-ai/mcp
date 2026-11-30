@@ -53,22 +53,28 @@ export function registerCatalogTools(server: McpServer, dependencies: DiscoveryT
 
   server.tool(
     "search_prompts",
-    "Search RunAPI prompt examples by modality, category, tags, text query, or model. Each prompt includes its approved example images in media; example videos and reference images are not returned. Free, no API key required.",
+    "Search RunAPI prompt examples by natural-language idea (across languages, default relevance ranking when q is set), modality, category slug or deprecated legacy value, tags, approved example image availability (has_image), or target runnable model (runnable_by). Each result includes resolved prompt text ready to send to a model, the original template, ordered name/default variables for editing, grouped categories (use, style, subject), approved example images in media, and endpoints with ready-to-call request_example bodies. Example videos and reference images are not returned. Free with rate limits: 20 requests/day without a key (up to 10 per call), 200 requests/day with an API key (up to 50 per call), and 10,000 requests/day for topped-up accounts (up to 100 per call).",
     {
       modality: z.string().optional().describe("Prompt modality: image, video, music, or audio."),
       category: z.string().optional(),
       tags: z.array(z.string()).optional().describe("Tags to match. All provided tags must be present."),
-      q: z.string().optional().describe("Text query matched against prompt title and prompt text."),
-      model: z.string().optional().describe("RunAPI model slug, for example flux-kontext-pro or suno-v5."),
-      page: z.number().optional().describe("Page number; the API clamps values below 1 to 1."),
-      per_page: z.number().optional().describe("Page size; the API clamps values to 1–100.")
+      q: z.string().optional().describe("Natural-language search query matched semantically across languages and via full-text search across title, description, categories, tags, and prompt text."),
+      sort: z.enum(["relevance", "newest"]).optional().describe("Sort order: relevance (default when q is set) or newest."),
+      has_image: z.boolean().optional().describe("Filter by whether the prompt has an approved public example image."),
+      runnable_by: z.string().optional().describe("RunAPI model slug (for example flux-kontext-pro or suno-v6) to filter runnable prompts and narrow returned endpoints."),
+      model: z.string().optional().describe("Compatibility alias for runnable_by."),
+      page: z.number().optional().describe("Page number; 1–20 (values below 1 clamp to 1)."),
+      per_page: z.number().optional().describe("Page size; max 10 anonymous, max 50 with a free API key, max 100 for topped-up accounts.")
     },
-    async ({ modality, category, tags, q, model, page, per_page }) => {
+    async ({ modality, category, tags, q, sort, has_image, runnable_by, model, page, per_page }) => {
       return jsonText(await searchPromptsHandler({
         modality,
         category,
         tags,
         q,
+        sort,
+        has_image,
+        runnable_by,
         model,
         page,
         per_page

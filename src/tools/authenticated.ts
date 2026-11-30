@@ -14,7 +14,10 @@ export function registerAuthenticatedTools(server: McpServer, dependencies: Busi
     "Return the authenticated RunAPI account balance and spending metrics.",
     {},
     async () => {
-      return jsonText(await checkBalanceHandler(dependencies.client, dependencies.errorFormatter));
+      const result = await checkBalanceHandler(dependencies.client, dependencies.errorFormatter);
+      return typeof result === "object" && result !== null && "error" in result
+        ? {...jsonText(result), isError: true}
+        : jsonText(result);
     }
   );
 
@@ -64,12 +67,13 @@ export function registerAuthenticatedTools(server: McpServer, dependencies: Busi
       task_id: z.string()
     },
     async ({ service, action, task_id }) => {
-      return jsonText(await getTaskHandler(
+      const result = await getTaskHandler(
         { service, action, task_id },
         dependencies.client,
         dependencies.contract,
         dependencies.errorFormatter
-      ));
+      );
+      return "error" in result ? {...jsonText(result), isError: true} : jsonText(result);
     }
   );
 }

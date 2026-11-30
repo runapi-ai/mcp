@@ -12,7 +12,7 @@ The plugin MCP config runs:
 npx -y @runapi.ai/mcp
 ```
 
-Free catalog tools work before sign-in.
+Catalog tools work before sign-in; prompt search is free with rate limits (20 requests/day anonymous, 200/day with an API key, 10,000/day for topped-up accounts).
 Authenticated tools can use the MCP `login` tool, `runapi login`, `RUNAPI_API_KEY`, or shared RunAPI config.
 
 ## Configure

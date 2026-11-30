@@ -1,4 +1,5 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import type { Implementation } from "@modelcontextprotocol/sdk/types.js";
 import type {
   Contract,
   PollingOptions,
@@ -63,6 +64,7 @@ export type DiscoveryToolClient = Pick<BusinessToolClient, "searchPrompts" | "li
 export type DiscoveryServerOptions = {
   name: string;
   version: string;
+  serverInfo?: Pick<Implementation, "title" | "websiteUrl" | "icons">;
   instructions?: string;
   contract: Contract;
   client: DiscoveryToolClient;
@@ -86,6 +88,7 @@ export type BusinessToolDependencies = Omit<DiscoveryToolDependencies, "client">
 export function createDiscoveryServer(options: DiscoveryServerOptions): McpServer {
   const server = new McpServer(
     {
+      ...options.serverInfo,
       name: options.name,
       version: options.version
     },

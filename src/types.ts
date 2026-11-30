@@ -6,6 +6,7 @@ export type {
   ModelInfo,
   PollingOptions,
   RunApiPrompt,
+  RunApiPromptVariable,
   RunApiPromptsResponse,
   RunApiTaskResponse,
   SearchPromptsParams

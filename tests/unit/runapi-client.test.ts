@@ -65,16 +65,28 @@ describe("RunApiClient", () => {
     await client.searchPrompts({
       modality: "image",
       q: "logo",
+      sort: "relevance",
+      has_image: true,
+      runnable_by: "flux-kontext-pro",
       tags: ["Logo", "Minimal"],
       model: "flux-kontext-pro",
       page: 2,
       per_page: 10
     });
 
-    expect(fetchImpl).toHaveBeenCalledWith(new URL("https://runapi.ai/api/v1/prompts?modality=image&tags=Logo%2CMinimal&q=logo&model=flux-kontext-pro&page=2&per_page=10"), expect.objectContaining({
+    expect(fetchImpl).toHaveBeenCalledWith(new URL("https://runapi.ai/api/v1/prompts?modality=image&tags=Logo%2CMinimal&q=logo&sort=relevance&has_image=true&runnable_by=flux-kontext-pro&model=flux-kontext-pro&page=2&per_page=10"), expect.objectContaining({
       headers: expect.not.objectContaining({
         authorization: expect.any(String)
       })
+    }));
+  });
+
+  it("uses optional auth for search_prompts when a key is configured", async () => {
+    const fetchImpl = vi.fn(async () => jsonResponse({prompts: [], pagination: {page: 1, per_page: 10, total: 0, pages: 0}}));
+    await new RunApiClient({apiKey: TEST_API_KEY, baseUrl: "https://runapi.ai"}, fetchImpl as any).searchPrompts();
+
+    expect(fetchImpl).toHaveBeenCalledWith(expect.any(URL), expect.objectContaining({
+      headers: expect.objectContaining({authorization: `Bearer ${TEST_API_KEY}`})
     }));
   });
 

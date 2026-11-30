@@ -47,6 +47,27 @@ afterEach(async () => {
 });
 
 describe("Business Tools composition", () => {
+  it.each([createDiscoveryServer, createBusinessServer])("passes optional server metadata through initialize", async (createServer) => {
+    const serverInfo = {
+      title: "Fixture server",
+      websiteUrl: "https://runapi.ai",
+      icons: [{src: "https://runapi.ai/icon.svg", mimeType: "image/svg+xml", sizes: ["any"]}]
+    };
+    const server = createServer({name: "fixture", version: "1.0.0", serverInfo, contract, client});
+    const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
+    mcpClient = new Client({name: "metadata-test", version: "0.0.0"});
+
+    await Promise.all([server.connect(serverTransport), mcpClient.connect(clientTransport)]);
+
+    expect(mcpClient.getServerVersion()).toEqual({
+      name: "fixture",
+      version: "1.0.0",
+      title: "Fixture server",
+      websiteUrl: "https://runapi.ai",
+      icons: [{src: "https://runapi.ai/icon.svg", mimeType: "image/svg+xml", sizes: ["any"]}]
+    });
+  });
+
   it("excludes retired models from discovery and rejects their info without requesting pricing", async () => {
     const staleContract: Contract = {
       actions: {
@@ -120,6 +141,7 @@ describe("Business Tools composition", () => {
 
     const tools = await mcpClient.listTools();
 
+    expect(mcpClient.getServerVersion()).toEqual({name: "runapi-hosted-discovery-test", version: "0.0.0"});
     expect(tools.tools.map((tool) => tool.name).sort()).toEqual([
       "check_pricing",
       "get_model_info",
@@ -127,6 +149,83 @@ describe("Business Tools composition", () => {
       "list_models",
       "search_prompts"
     ]);
+    const searchPrompts = tools.tools.find((tool) => tool.name === "search_prompts");
+    expect(searchPrompts?.description).toContain("Free with rate limits");
+    expect(searchPrompts?.description).not.toContain("billed per returned prompt");
+    expect(searchPrompts?.inputSchema.properties).toMatchObject({
+      sort: expect.any(Object),
+      has_image: expect.any(Object),
+      runnable_by: expect.any(Object)
+    });
+  });
+
+  it("forwards search_prompts relevance/filter arguments and preserves endpoints[].request_example", async () => {
+    const searchPrompts = vi.fn(async () => ({
+      prompts: [{
+        id: "prm_coffee",
+        title: "Coffee Shop Poster",
+        prompt: "Minimalist coffee shop poster",
+        template: "Minimalist {argument name=\"subject\" default=\"coffee shop\"} poster",
+        variables: [{ name: "subject", default: "coffee shop" }],
+        categories: { use: ["social-media-post"], style: [], subject: [] },
+        tags: ["coffee"],
+        eligible_endpoints: [{
+          service: "flux-kontext",
+          action: "text_to_image",
+          model: "flux-kontext-pro",
+          path: "/api/v1/flux_kontext/text_to_image",
+          request_example: {
+            model: "flux-kontext-pro",
+            prompt: "Minimalist coffee shop poster"
+          }
+        }]
+      }],
+      pagination: { page: 1, per_page: 5, total: 1, pages: 1 }
+    }));
+    const server = createDiscoveryServer({
+      name: "runapi-prompt-search-test",
+      version: "0.0.0",
+      contract,
+      client: { ...client, searchPrompts }
+    });
+    const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
+    mcpClient = new Client({ name: "prompt-search-test", version: "0.0.0" });
+    await Promise.all([server.connect(serverTransport), mcpClient.connect(clientTransport)]);
+
+    const result = parseText(await mcpClient.callTool({
+      name: "search_prompts",
+      arguments: {
+        q: "给咖啡店做一张小红书风格海报",
+        sort: "relevance",
+        has_image: true,
+        runnable_by: "flux-kontext-pro",
+        per_page: 5
+      }
+    }));
+
+    expect(searchPrompts).toHaveBeenCalledWith(expect.objectContaining({
+      q: "给咖啡店做一张小红书风格海报",
+      sort: "relevance",
+      has_image: true,
+      runnable_by: "flux-kontext-pro",
+      per_page: 5
+    }));
+    expect(result).toMatchObject({
+      count: 1,
+      prompts: [{
+        id: "prm_coffee",
+        endpoints: [{
+          service: "flux-kontext",
+          action: "text_to_image",
+          model: "flux-kontext-pro",
+          path: "/api/v1/flux_kontext/text_to_image",
+          request_example: {
+            model: "flux-kontext-pro",
+            prompt: "Minimalist coffee shop poster"
+          }
+        }]
+      }]
+    });
   });
 
   it("exposes exactly the eight Business Tools without Local Login", async () => {
@@ -230,6 +329,34 @@ describe("Business Tools composition", () => {
 
     expect(result.isError).toBe(true);
     expect(parseText(result).error).toBeTruthy();
+  });
+
+  it("marks get_task IP allowlist failures as MCP tool errors", async () => {
+    const server = createBusinessServer({
+      name: "runapi-business-tools-test",
+      version: "0.0.0",
+      contract,
+      client: {
+        ...client,
+        getTask: async () => {
+          throw new RunApiClientError("ip_not_allowed: Client IP is not allowed", 403);
+        }
+      }
+    });
+    const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
+    mcpClient = new Client({ name: "business-tools-test", version: "0.0.0" });
+    await Promise.all([
+      server.connect(serverTransport),
+      mcpClient.connect(clientTransport)
+    ]);
+
+    const result = await mcpClient.callTool({
+      name: "get_task",
+      arguments: { service: "hosted-fixture", task_id: "task_123" }
+    });
+
+    expect(result.isError).toBe(true);
+    expect(parseText(result).error).toContain("ip_not_allowed");
   });
 
   it("does not mark post-creation polling failures as MCP tool errors", async () => {
