@@ -1,6 +1,8 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { Implementation } from "@modelcontextprotocol/sdk/types.js";
 import type {
+  BugReportInput,
+  BugReportResponse,
   Contract,
   PollingOptions,
   RuntimePricingClient,
@@ -28,6 +30,7 @@ export {
 export type BusinessToolClient = Pick<RuntimePricingClient, "listPriceSchedules"> & {
   searchPrompts(params?: SearchPromptsParams): Promise<RunApiPromptsResponse>;
   balance(): Promise<unknown>;
+  reportBug(input: BugReportInput, idempotencyKey: string): Promise<BugReportResponse>;
   createTask(
     service: string,
     action: string,

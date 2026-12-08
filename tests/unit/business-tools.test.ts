@@ -2,11 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { RunApiClientError } from "@runapi.ai/mcp-core/web";
-import {
-  createBusinessServer,
-  createDiscoveryServer,
-  type BusinessToolClient
-} from "@runapi.ai/mcp/business-tools";
+import { createBusinessServer, createDiscoveryServer, type BusinessToolClient } from "@runapi.ai/mcp/business-tools";
 import type { Contract } from "../../src/types.js";
 
 const contract: Contract = {
@@ -34,6 +30,7 @@ const client: BusinessToolClient = {
     pagination: { page: 1, per_page: 20, total: 0, pages: 0 }
   }),
   balance: async () => ({ balance_cents: 0 }),
+  reportBug: async () => ({bug_report: {report_id: "FB-12", reference: "runapi/FB-12"}}),
   createTask: async () => ({ id: "task_1", status: "queued" }),
   getTask: async () => ({ id: "task_1", status: "completed" }),
   pollTask: async () => ({ id: "task_1", status: "completed" })
@@ -228,7 +225,7 @@ describe("Business Tools composition", () => {
     });
   });
 
-  it("exposes exactly the eight Business Tools without Local Login", async () => {
+  it("exposes exactly the nine Business Tools without Local Login", async () => {
     const server = createBusinessServer({
       name: "runapi-business-tools-test",
       version: "0.0.0",
@@ -253,6 +250,7 @@ describe("Business Tools composition", () => {
       "get_task",
       "list_actions",
       "list_models",
+      "report_bug",
       "search_prompts"
     ]);
     const createTask = tools.tools.find((tool) => tool.name === "create_task");

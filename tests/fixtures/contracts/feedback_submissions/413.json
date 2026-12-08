@@ -1,0 +1,19 @@
+{
+  "request": {
+    "description": "The task result could not be retrieved.",
+    "source": {
+      "client": "runapi-cli",
+      "version": "0.0.0-test"
+    },
+    "context": {
+      "request_id": "request-test"
+    }
+  },
+  "response": {
+    "status": 413,
+    "headers": {},
+    "body": {
+      "error": "request_body_too_large"
+    }
+  }
+}

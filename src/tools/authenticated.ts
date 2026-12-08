@@ -1,6 +1,8 @@
 import { z } from "zod/v4";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { BusinessToolDependencies } from "../business-tools.js";
+import { RunApiClientError } from "@runapi.ai/mcp-core/web";
+import { PACKAGE_VERSION } from "../constants.js";
 import { jsonText } from "../lib/tool-response.js";
 import {
   checkBalanceHandler,
@@ -18,6 +20,31 @@ export function registerAuthenticatedTools(server: McpServer, dependencies: Busi
       return typeof result === "object" && result !== null && "error" in result
         ? {...jsonText(result), isError: true}
         : jsonText(result);
+    }
+  );
+
+  server.tool(
+    "report_bug",
+    "Submit a RunAPI bug report. Reuse the same idempotency key when retrying one report, including after an unknown outcome.",
+    {
+      description: z.string().trim().min(1).max(10000),
+      idempotency_key: z.string().min(1).max(128).regex(/^[A-Za-z0-9._:-]+$/),
+      task_id: z.string().optional(),
+      request_id: z.string().optional(),
+      context: z.record(z.string(), z.union([z.string(), z.number(), z.boolean()])).optional()
+    },
+    async ({ idempotency_key, ...input }) => {
+      try {
+        return jsonText(await dependencies.client.reportBug({
+          ...input,
+          source: { client: "runapi-mcp", version: PACKAGE_VERSION }
+        }, idempotency_key));
+      } catch (error) {
+        const message = error instanceof RunApiClientError && (error.status ?? 0) >= 500
+          ? error.message
+          : dependencies.errorFormatter(error);
+        return { ...jsonText({ error: message }), isError: true };
+      }
     }
   );
 

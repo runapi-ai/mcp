@@ -1,0 +1,19 @@
+{
+  "request": {
+    "description": "The task result could not be retrieved.",
+    "source": {
+      "client": "runapi-cli",
+      "version": "0.0.0-test"
+    },
+    "context": {
+      "request_id": "request-test"
+    }
+  },
+  "response": {
+    "status": 403,
+    "headers": {},
+    "body": {
+      "error": "invalid_identity_token"
+    }
+  }
+}

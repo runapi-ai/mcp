@@ -48,7 +48,7 @@ https://mcp.runapi.ai/mcp
 
 No Node.js installation is required. Use OAuth when the client supports remote MCP authorization, or configure a RunAPI API key as the bearer credential. See the [Hosted MCP setup page](https://runapi.ai/mcp) for Cursor, Claude Desktop, VS Code, and Windsurf configurations.
 
-Hosted MCP exposes the eight Business Tools documented below. Local Login remains available only in the Local MCP package.
+Hosted MCP exposes the nine Business Tools documented below. Local Login remains available only in the Local MCP package.
 
 ---
 
@@ -108,11 +108,12 @@ Headless and CI hosts can still set `RUNAPI_API_KEY` before starting the MCP hos
 | `get_model_info` | No | Return service, action, modality, input constraints, and current runtime pricing for a model slug. Use `service` + `action` when a model appears in multiple endpoints. |
 | `list_actions` | No | Group endpoint action names by modality. |
 | `check_pricing` | No | Return current runtime pricing for a `service` + `action` + `model` combination. |
-| `search_prompts` | Optional | Search reusable prompt examples by natural-language `q` (cross-language semantic and full-text relevance by default, or `sort: "newest"`), `modality`, `category` (a vocabulary slug or deprecated legacy value), `tags`, `has_image`, `runnable_by` (or compatibility alias `model`), and pagination. Each result returns `prompt` with default argument values filled in, the original `template`, ordered `variables` with `name` and `default`, grouped `categories` (`use`, `style`, `subject`), `media` with approved example images, and `endpoints` with ready-to-call `request_example` bodies. Free with rate limits: 20 requests/day without a key (up to 10 per call), 200 requests/day with an API key (up to 50 per call), and 10,000 requests/day for topped-up accounts (up to 100 per call). Example videos and reference images are not returned yet. |
+| `search_prompts` | Optional | Search reusable prompt examples by natural-language `q` (cross-language semantic and full-text relevance by default, or `sort: "newest"`), `modality`, `category` (a vocabulary slug or deprecated legacy value), `tags`, `has_image`, `runnable_by` (or compatibility alias `model`), and pagination. Each result returns `prompt` with default argument values filled in, the original `template`, ordered `variables` with `name` and `default`, grouped `categories` (`use`, `style`, `subject`), `media` with approved example images and videos in source order, and `endpoints` with ready-to-call `request_example` bodies. Reference images are not returned; videos use permanent `cdn.runapi.ai` URLs bound to their approved SHA-256. Free with rate limits: 20 requests/day without a key (up to 10 per call), 200 requests/day with an API key (up to 50 per call), and 10,000 requests/day for topped-up accounts (up to 100 per call). |
 | `login` | No | Start browser login and save RunAPI credentials to shared local config. |
 | `create_task` | Yes | Create a media task with a required caller-generated `idempotency_key`; wait for completion by default or return immediately with `wait: false`. |
 | `get_task` | Yes | Fetch status and latest payload for an existing media task. |
 | `check_balance` | Yes | Return account balance and spending metrics. |
+| `report_bug` | Yes | Submit a bug report through RunAPI with an explicit `idempotency_key`. |
 
 The catalog, pricing, and prompt search tools are designed for funnel-top discovery inside coding tools. `search_prompts` is free with rate limits across anonymous, registered, and topped-up accounts.
 The task and balance tools are designed for authenticated workflows.
@@ -413,6 +414,17 @@ Use this MCP server when you want RunAPI available inside an MCP host.
 Use the CLI when you want direct shell commands, scripts, or CI integration.
 
 ---
+
+
+## Bug reports
+
+`report_bug` is available in aggregate stdio and Hosted MCP with a valid RunAPI credential. It accepts `description` up to 10,000 characters, a required `idempotency_key` of 1 to 128 letters, digits, periods, underscores, colons or hyphens, and optional `task_id`, `request_id` and flat scalar `context`.
+
+```json
+{"description":"The task result could not be retrieved.","idempotency_key":"report-2026-10-29-1","context":{"os":"linux"}}
+```
+
+The response contains `bug_report.report_id` and `bug_report.reference`. Retain the key and exact input for retries. Failures set `isError: true`; an unknown outcome is not a receipt. Retry an unknown outcome with the same key. RunAPI handles retries.
 
 ## License
 

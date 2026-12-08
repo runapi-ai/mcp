@@ -1,5 +1,25 @@
 # Changelog
 
+## [v0.19.0](https://github.com/runapi-ai/mcp/releases/tag/v0.19.0) - 2026-12-08
+
+### Added
+- Submit bug reports with a stable idempotency key and receive a report reference.
+- `search_prompts` now returns stored, approved example videos alongside approved example images in `media` in source order, using permanent `cdn.runapi.ai` URLs bound to their approved SHA-256. Reference media and unapproved or unstored examples remain excluded.
+- Add HappyWan and HappyWan Prime text-to-video contract metadata to the aggregate RunAPI MCP server.
+
+### Changed
+- Restrict Flux Kontext `safety_tolerance` to integers `0` through `2` (default `2`) in the embedded MCP contract.
+  Migration: Use an integer from `0` to `2` or omit `safety_tolerance`.
+
+### Removed
+- Remove 480p and 580p from Wan Animate Move resolution choices and default to 720p.
+  Migration: Use 720p or omit output_resolution for Move. Replace continues to support 480p, 580p, and 720p.
+- Remove `spicy` from Grok Imagine video `motion_style` options in the embedded MCP contract.
+  Migration: Use `fun`, `normal`, or omit `motion_style` when calling Grok Imagine video tools.
+- Remove the retired enable_safety_checker option from the embedded MCP contract.
+  Migration: Omit enable_safety_checker from requests; the API silently ignores it for existing callers.
+
+
 ## [v0.18.0](https://github.com/runapi-ai/mcp/releases/tag/v0.18.0) - 2026-11-30
 
 ### Added

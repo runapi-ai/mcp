@@ -32,7 +32,7 @@ https://mcp.runapi.ai/mcp
 
 无需安装 Node.js。Client 支持远程 MCP 授权时使用 OAuth，也可以把 RunAPI API Key 配置为 bearer credential。Cursor、Claude Desktop、VS Code 和 Windsurf 的配置见 [Hosted MCP 设置页面](https://runapi.ai/mcp)。
 
-Hosted MCP 提供下文列出的 8 个 Business Tools。Local Login 只保留在 Local MCP package 中。
+Hosted MCP 提供下文列出的 9 个 Business Tools。Local Login 只保留在 Local MCP package 中。
 
 ---
 
@@ -92,11 +92,12 @@ npx @runapi.ai/mcp init roo
 | `get_model_info` | 否 | 返回某个模型 slug 的 service、action、modality、输入约束和价格快照。模型出现在多个 endpoint 时，带上 `service` + `action` 精确查询。 |
 | `list_actions` | 否 | 按 modality 分组列出 endpoint action 名称。 |
 | `check_pricing` | 否 | 查询 `service` + `action` + `model` 组合的价格快照。 |
-| `search_prompts` | 可选 | 按自然语言 `q`（支持跨语言语义与全文相关度排序，默认 `sort: "relevance"`，可选 `sort: "newest"`）、`modality`、`category`（词表 slug 或已弃用的旧值）、`tags`、`has_image`、`runnable_by`（兼容别名 `model`）和分页搜索可复用 prompt 示例。每条结果返回填好默认变量的 `prompt`、原始 `template`、按出现顺序排列的 `variables`（含 `name` 和 `default`）、分组的 `categories`（`use`、`style`、`subject`）、审核通过的示例图片 `media` 以及附带可直接调用 `request_example` 的 `endpoints`。免费按额度限流：无 key 每天 20 次（每次最多 10 条），带 API key 每天 200 次（每次最多 50 条），已充值账户每天 10,000 次（每次最多 100 条）。示例视频和参考图暂不返回。 |
+| `search_prompts` | 可选 | 按自然语言 `q`（支持跨语言语义与全文相关度排序，默认 `sort: "relevance"`，可选 `sort: "newest"`）、`modality`、`category`（词表 slug 或已弃用的旧值）、`tags`、`has_image`、`runnable_by`（兼容别名 `model`）和分页搜索可复用 prompt 示例。每条结果返回填好默认变量的 `prompt`、原始 `template`、按出现顺序排列的 `variables`（含 `name` 和 `default`）、分组的 `categories`（`use`、`style`、`subject`）、按来源顺序排列的审核通过示例图片和视频 `media` 以及附带可直接调用 `request_example` 的 `endpoints`。不返回参考图；视频使用绑定审核通过 SHA-256 的永久 `cdn.runapi.ai` 地址。免费按额度限流：无 key 每天 20 次（每次最多 10 条），带 API key 每天 200 次（每次最多 50 条），已充值账户每天 10,000 次（每次最多 100 条）。 |
 | `login` | 否 | 打开浏览器登录，并把 RunAPI 凭据保存到共享本地配置。 |
 | `create_task` | 是 | 使用调用方生成的必填 `idempotency_key` 创建媒体任务；默认等待完成，也可用 `wait: false` 立即返回。 |
 | `get_task` | 是 | 查询已有媒体任务的状态和最新 payload。 |
 | `check_balance` | 是 | 查询账户余额和消费指标。 |
+| `report_bug` | 是 | 通过 RunAPI 提交问题反馈，必须提供 `idempotency_key`。 |
 
 ---
 
@@ -355,6 +356,17 @@ npm 包包含：
 不包含 `node_modules`、`.env`、本地配置文件或 API Key。
 
 ---
+
+
+## 问题反馈
+
+aggregate stdio 和 Hosted MCP 的 `report_bug` 要求有效 RunAPI 凭据。输入包括最多 10,000 字符的 `description`、必填 `idempotency_key`，以及可选的 `task_id`、`request_id` 和扁平标量对象 `context`。key 长度为 1 到 128，只允许字母、数字、句点、下划线、冒号和连字符。
+
+```json
+{"description":"无法读取任务结果。","idempotency_key":"report-2026-10-29-1","context":{"os":"linux"}}
+```
+
+成功回执包含 `bug_report.report_id` 和 `bug_report.reference`。重试时保留相同 key 和原始输入。失败设置 `isError: true`，结果未知时不返回成功回执，应使用相同 key 重试。RunAPI 负责重试。
 
 ## License
 

@@ -65,11 +65,30 @@ describe("stdio MCP server", () => {
       "search_prompts",
       "check_balance",
       "create_task",
+      "report_bug",
       "get_task",
       "login"
     ]));
-    expect(tools.tools).toHaveLength(9);
+    expect(tools.tools).toHaveLength(10);
     expect(tools.tools.map((tool) => tool.name)).not.toContain("chat");
+
+    const reportContract = feedbackFixture("201");
+    const report = await client.callTool({name: "report_bug", arguments: {
+      description: reportContract.request.description,
+      context: reportContract.request.context,
+      idempotency_key: "stdio-report-1"
+    }});
+    expect(report.isError).not.toBe(true);
+    expect(JSON.parse(textContent(report))).toEqual({bug_report: {
+      report_id: reportContract.response.body.feedback.id,
+      reference: reportContract.response.body.feedback.reference
+    }});
+    const reportFailure = await client.callTool({name: "report_bug", arguments: {
+      description: reportContract.request.description,
+      idempotency_key: "stdio-report-conflict"
+    }});
+    expect(reportFailure.isError).toBe(true);
+    expect(JSON.parse(textContent(reportFailure))).toEqual({error: feedbackFixture("409").response.body.error});
 
     const models = await client.callTool({
       name: "list_models",
@@ -140,7 +159,23 @@ function createRuntimeApi(): Server {
   let priceScheduleRequests = 0;
   return createServer((request, response) => {
     response.setHeader("content-type", "application/json");
-    if (request.url === "/v1/models") {
+    if (request.method === "POST" && request.url === "/api/v1/bug_reports") {
+      let body = "";
+      request.on("data", (chunk) => { body += chunk; });
+      request.on("end", () => {
+        const input = JSON.parse(body);
+        const contract = feedbackFixture(request.headers["idempotency-key"] === "stdio-report-conflict" ? "409" : "201");
+        const feedback = contract.response.body.feedback;
+        expect(request.headers.authorization).toBe("Bearer fixture-value");
+        expect(input.description).toBe(contract.request.description);
+        expect(input.source.client).toBe("runapi-mcp");
+        expect(input.source.version).toBeTruthy();
+        response.statusCode = contract.response.status;
+        response.end(JSON.stringify(feedback
+          ? {bug_report: {report_id: feedback.id, reference: feedback.reference}}
+          : contract.response.body));
+      });
+    } else if (request.url === "/v1/models") {
       response.end(JSON.stringify({data: []}));
     } else if (request.url?.startsWith("/api/v1/price_schedules")) {
       priceScheduleRequests += 1;
@@ -200,4 +235,10 @@ function textContent(result: Awaited<ReturnType<Client["callTool"]>>): string {
   }
 
   return content.text;
+}
+
+function feedbackFixture(name: string) {
+  const canonical = new URL(`../../../../../test/fixtures/contracts/feedback_submissions/${name}.json`, import.meta.url);
+  const generated = new URL(`../fixtures/contracts/feedback_submissions/${name}.json`, import.meta.url);
+  return JSON.parse(fs.readFileSync(fs.existsSync(canonical) ? canonical : generated, "utf8"));
 }

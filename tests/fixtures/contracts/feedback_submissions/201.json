@@ -1,0 +1,25 @@
+{
+  "request": {
+    "description": "The task result could not be retrieved.",
+    "source": {
+      "client": "runapi-cli",
+      "version": "0.0.0-test"
+    },
+    "context": {
+      "request_id": "request-test"
+    }
+  },
+  "response": {
+    "status": 201,
+    "headers": {},
+    "body": {
+      "feedback": {
+        "id": "FB-12",
+        "reference": "runapi/FB-12",
+        "number": 12,
+        "status": "received",
+        "created_at": "2026-10-29T00:00:00Z"
+      }
+    }
+  }
+}

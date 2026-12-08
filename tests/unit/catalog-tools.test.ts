@@ -247,7 +247,8 @@ describe("catalog tool handlers", () => {
             tags: ["Logo"],
             media: [
               {role: "preview", modality: "image", media_type: "image/jpeg", url: "https://img.example.test/logo-cover.jpg", alt_text: null, width: 768, height: 1024},
-              {role: "example_output", modality: "image", media_type: "image/png", url: "https://img.example.test/logo.png", alt_text: "Logo result", width: null, height: null}
+              {role: "example_output", modality: "image", media_type: "image/png", url: "https://img.example.test/logo.png", alt_text: "Logo result", width: null, height: null},
+              {role: "example_output", modality: "video", media_type: "video/mp4", url: "https://cdn.runapi.ai/public/prompts/examples/logo.mp4", alt_text: "Logo motion", width: null, height: null}
             ],
             preview_url: "https://img.example.test/logo-cover.jpg",
             preview_width: 768,
@@ -284,7 +285,8 @@ describe("catalog tool handlers", () => {
           preview_height: 1024,
           media: [
             {role: "preview", modality: "image", media_type: "image/jpeg", url: "https://img.example.test/logo-cover.jpg", alt_text: null, width: 768, height: 1024},
-            {role: "example_output", modality: "image", media_type: "image/png", url: "https://img.example.test/logo.png", alt_text: "Logo result", width: null, height: null}
+            {role: "example_output", modality: "image", media_type: "image/png", url: "https://img.example.test/logo.png", alt_text: "Logo result", width: null, height: null},
+            {role: "example_output", modality: "video", media_type: "video/mp4", url: "https://cdn.runapi.ai/public/prompts/examples/logo.mp4", alt_text: "Logo motion", width: null, height: null}
           ],
           endpoints: [{service: "flux-kontext", action: "text_to_image", model: "flux-kontext-pro"}]
         }

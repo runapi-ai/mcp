@@ -1,0 +1,24 @@
+{
+  "request": {
+    "description": "The task result could not be retrieved.",
+    "source": {
+      "client": "runapi-cli",
+      "version": "0.0.0-test"
+    },
+    "context": {
+      "request_id": "request-test"
+    }
+  },
+  "response": {
+    "status": 422,
+    "headers": {},
+    "body": {
+      "error": "validation_failed",
+      "errors": {
+        "description": [
+          "must contain 1 to 10000 characters after trimming"
+        ]
+      }
+    }
+  }
+}
