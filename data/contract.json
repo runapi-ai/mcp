@@ -15386,5 +15386,4087 @@
         }
       ]
     }
+  },
+  "llm_models": {
+    "claude-fable-5-2": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "claude-fable-5-1": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "claude-fable-5": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "claude-sonnet-5-5": {
+      "operations": [
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        }
+      ]
+    },
+    "claude-sonnet-5": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "claude-opus-5": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "claude-opus-4-8": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "claude-opus-4-7": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "claude-opus-4-6": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "claude-sonnet-4-6": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "claude-opus-4-5-20251101": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "claude-sonnet-4-5-20250929": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "claude-haiku-5-5": {
+      "operations": [
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        }
+      ]
+    },
+    "claude-haiku-4-5-20251001": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "claude-opus-4-1-20250805": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "claude-opus-5-5": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "gpt-5.5": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "gpt-5.4": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "gpt-5.4-mini": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "gpt-5.4-nano": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "gpt-5.2": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "gpt-4.1": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "gpt-4.1-mini": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "gpt-4o-mini": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "gpt-5.6-luna": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "gpt-5.6-sol": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "gpt-5.6-terra": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "gpt-6-astra": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "gpt-5-pro": {
+      "operations": [
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        }
+      ]
+    },
+    "gpt-6-sol": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "gpt-6.1-sol": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "gpt-6.1-terra": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "gpt-6-luna": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "text-embedding-3-large": {
+      "operations": [
+        {
+          "name": "embedding",
+          "protocol": "openai_embedding",
+          "method": "POST",
+          "path": "/v1/embeddings"
+        }
+      ]
+    },
+    "text-embedding-3-small": {
+      "operations": [
+        {
+          "name": "embedding",
+          "protocol": "openai_embedding",
+          "method": "POST",
+          "path": "/v1/embeddings"
+        }
+      ]
+    },
+    "text-embedding-ada-002": {
+      "operations": [
+        {
+          "name": "embedding",
+          "protocol": "openai_embedding",
+          "method": "POST",
+          "path": "/v1/embeddings"
+        }
+      ]
+    },
+    "gpt-live-1": {
+      "operations": [
+        {
+          "name": "live",
+          "protocol": "openai_live",
+          "method": "POST",
+          "path": "/v1/live/webrtc"
+        }
+      ]
+    },
+    "gemini-3.8-flash": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "gemini-3.7-flash": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "gemini-3.6-flash": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "gemini-3.5-flash": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "gemini-3.5-flash-lite": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "gemini-3.1-pro-preview": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "gemini-3.1-flash-lite": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "gemini-3-flash-preview": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "gemini-2.5-pro": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "gemini-2.5-flash": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "gemini-2.5-flash-lite": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "deepseek-flash": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "deepseek-v4-flash-vision-exp": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "deepseek-v4-pro": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "deepseek-v4-flash": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "deepseek-v4.1-flash-1017": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        }
+      ]
+    },
+    "deepseek-v4-pro-0813": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "glm-5.3": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        }
+      ]
+    },
+    "glm-5.3-flash": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "glm-5.2": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "glm-5.1": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "glm-5-turbo": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "glm-5": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "glm-4.7": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "glm-4.6": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "glm-4.5": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "glm-4.5-air": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "kimi-k3": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "kimi-k2.7-code": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "kimi-k2.6": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "kimi-k2.5": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "MiniMax-M3": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "MiniMax-M2.7": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "MiniMax-M2.7-highspeed": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "MiniMax-M2.5": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "MiniMax-M2.5-highspeed": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "MiniMax-M2.1": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "MiniMax-M2": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "mimo-v2.5-pro": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        }
+      ]
+    },
+    "mimo-v2.6-flash": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        }
+      ]
+    },
+    "mimo-v2.6-pro": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        }
+      ]
+    },
+    "mimo-v2.5": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        }
+      ]
+    },
+    "grok-4.20-0309-non-reasoning": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        }
+      ]
+    },
+    "grok-4.7": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "grok-4.6": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        }
+      ]
+    },
+    "grok-4.5": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "qwen3.6-27b": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "qwen3.6-35b-a3b": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "qwen3.5-397b-a17b": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "qwen3.5-122b-a10b": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "qwen3.5-27b": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "qwen3.5-35b-a3b": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "qwen3-coder-next": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "qwen3-vl-235b-a22b-thinking": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "qwen3-vl-235b-a22b-instruct": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "omni-moderation-latest": {
+      "operations": [
+        {
+          "name": "moderation",
+          "protocol": "openai_moderation",
+          "method": "POST",
+          "path": "/v1/moderations"
+        }
+      ]
+    },
+    "deepseek-search": {
+      "operations": [
+        {
+          "name": "web_search",
+          "protocol": "deepseek_search",
+          "method": "POST",
+          "path": "/v1/tools/search"
+        }
+      ]
+    },
+    "gpt-6.2-astra": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "gpt-6.2-sol": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "gpt-6.3-astra": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "gemini-4-hydrogen": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "gemini-4-carbon": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "gemini-4-neon": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "gemini-4-argon": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    },
+    "kimi-k3.1-pro": {
+      "operations": [
+        {
+          "name": "chat_completion",
+          "protocol": "openai_chat",
+          "method": "POST",
+          "path": "/v1/chat/completions"
+        },
+        {
+          "name": "message",
+          "protocol": "anthropic",
+          "method": "POST",
+          "path": "/v1/messages"
+        },
+        {
+          "name": "response",
+          "protocol": "openai_responses",
+          "method": "POST",
+          "path": "/v1/responses"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:generateContent"
+        },
+        {
+          "name": "stream_generate_content",
+          "protocol": "gemini_native",
+          "method": "POST",
+          "path": "/v1beta/models/{model}:streamGenerateContent?alt=sse"
+        }
+      ]
+    }
   }
 }

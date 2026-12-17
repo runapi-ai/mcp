@@ -15,7 +15,7 @@ import { friendlyError } from "@runapi.ai/mcp-core/web";
 import { registerAuthenticatedTools } from "./tools/authenticated.js";
 import { registerCatalogTools } from "./tools/catalog.js";
 
-export { actionRoutePath, errorFromResponse, findAction, PollTimeoutError, taskStatus } from "@runapi.ai/mcp-core/web";
+export { actionRoutePath, apiServiceNamespace, errorFromResponse, findAction, PollTimeoutError, taskStatus } from "@runapi.ai/mcp-core/web";
 export type { TaskLookupOptions } from "@runapi.ai/mcp-core/web";
 export { CompletionWaitUnavailableError, HybridTaskResolutionError } from "./tools/authenticated-handlers.js";
 export {

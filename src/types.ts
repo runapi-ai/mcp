@@ -3,6 +3,7 @@ export type {
   Contract,
   ContractAction,
   ContractField,
+  LlmModelInfo,
   ModelInfo,
   PollingOptions,
   RunApiPrompt,

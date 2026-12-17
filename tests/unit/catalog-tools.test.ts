@@ -64,6 +64,54 @@ describe("catalog tool handlers", () => {
     expect(result.models.every((model) => model.service === "suno")).toBe(true);
   });
 
+  it("lists Suno custom voice actions that take no model", () => {
+    for (const action of ["voice_to_validation_phrase", "generate_voice", "check_voice"]) {
+      const result = listModelsHandler({ action });
+
+      expect(result.models).toEqual(expect.arrayContaining([
+        expect.objectContaining({ service: "suno", action })
+      ]));
+    }
+  });
+
+  it("filters list_models by a service given as its API namespace", () => {
+    const result = listModelsHandler({ service: "gpt_image_2_5", action: "edit_image" });
+
+    expect(result.models.map((model) => model.model)).toEqual(expect.arrayContaining(["gpt-image-2.5-sunburst"]));
+    expect(result.models.every((model) => model.service === "gpt-image-2.5")).toBe(true);
+  });
+
+  it("points LLM-protocol models such as moderation at the compatible API", async () => {
+    const result = await getModelInfoHandler("omni-moderation-latest");
+
+    expect(result).toMatchObject({
+      model: "omni-moderation-latest",
+      kind: "llm",
+      mcp_callable: false,
+      operations: [expect.objectContaining({ method: "POST", path: "/v1/moderations" })]
+    });
+    expect(result).not.toHaveProperty("error");
+    expect(JSON.stringify(result)).toContain("/v1/moderations");
+  });
+
+  it.each(["gpt-image-2.5", "gpt_image_2_5"])("prices GPT Image 2.5 when the service is %s", async (service) => {
+    const client = pricingClient([
+      {service: "gpt_image_2_5", action: "edit_image", model: "gpt-image-2.5-sunburst", unit_price_cents: 12}
+    ]);
+    const result = await checkPricingHandler({ service, action: "edit_image", model: "gpt-image-2.5-sunburst" }, client);
+
+    expect(result).toMatchObject({
+      supported: true,
+      service: "gpt-image-2.5",
+      model: "gpt-image-2.5-sunburst",
+      price: {price_schedule: {unit_price_cents: 12}}
+    });
+    expect(client.listPriceSchedules).toHaveBeenCalledWith(
+      {service: "gpt_image_2_5", action: "edit_image", model: "gpt-image-2.5-sunburst"},
+      expect.anything()
+    );
+  });
+
   it("gets model info with runtime pricing", async () => {
     const result = await getModelInfoHandler("flux-kontext-pro");
 

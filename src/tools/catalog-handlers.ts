@@ -1,5 +1,7 @@
 import {
+  contractService,
   fieldSummary,
+  findLlmModel,
   findModel,
   findModelForAction,
   findModels,
@@ -12,7 +14,7 @@ import {
 } from "@runapi.ai/mcp-core/web";
 import { modalityForAction } from "../lib/text.js";
 import type { BusinessToolClient } from "../business-tools.js";
-import type { ModelInfo, RunApiPrompt, SearchPromptsParams } from "../types.js";
+import type { LlmModelInfo, ModelInfo, RunApiPrompt, SearchPromptsParams } from "../types.js";
 
 export type ListModelsInput = {
   modality?: "image" | "video" | "audio" | "utility";
@@ -35,7 +37,8 @@ export function listModelsHandler(
     models = models.filter((model) => modalityForAction(model.action) === input.modality);
   }
   if (input.service) {
-    models = models.filter((model) => model.service === input.service);
+    const service = contractService(input.service, contract);
+    models = models.filter((model) => model.service === service);
   }
   if (input.action) {
     models = models.filter((model) => model.action === input.action);
@@ -73,6 +76,11 @@ export async function getModelInfoHandler(
       };
     }
 
+    const llmModel = findLlmModel(request.model, contract);
+    if (llmModel) {
+      return llmModelInfoResponse(llmModel);
+    }
+
     return {
       error: `Unknown RunAPI model: ${request.model}`,
       hint: "Call list_models first to find valid model slugs."
@@ -94,6 +102,16 @@ export async function getModelInfoHandler(
         modality: modalityForAction(match.action)
       }))
     } : {})
+  };
+}
+
+function llmModelInfoResponse(info: LlmModelInfo) {
+  return {
+    model: info.model,
+    kind: "llm",
+    operations: info.operations,
+    mcp_callable: false,
+    hint: `This MCP server does not run LLM-protocol models through create_task. Call ${info.operations.map((operation) => `${operation.method} ${operation.path}`).join(" or ")} on the RunAPI API (or an SDK) with model "${info.model}".`
   };
 }
 

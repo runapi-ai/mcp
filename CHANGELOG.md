@@ -1,5 +1,20 @@
 # Changelog
 
+## [v0.19.1](https://github.com/runapi-ai/mcp/releases/tag/v0.19.1) - 2026-12-17
+
+### Added
+- `get_model_info` now recognizes LLM-protocol models such as `omni-moderation-latest` and returns the RunAPI API operation that serves them (for example `POST /v1/moderations`) instead of reporting an unknown model.
+- Add GPT-6.3 Astra conversational protocol operations to the aggregate MCP contract.
+
+### Changed
+- Update Hono to 4.13.18 and @hono/node-server to 2.1.8 in the MCP lockfiles, including Hosted MCP.
+- Lower Cloudflare Workers observability head_sampling_rate to 0.05 in workers/hosted-mcp/wrangler.jsonc to align with production telemetry settings.
+
+### Fixed
+- `create_task`, `get_task` and `check_pricing` now accept services with dots in their slug, such as `gpt-image-2.5`, and route them to the API namespace `gpt_image_2_5`; either spelling works as the `service` argument.
+- `list_models` now lists endpoints that take no model, such as Suno `voice_to_validation_phrase`, `generate_voice` and `check_voice`.
+
+
 ## [v0.19.0](https://github.com/runapi-ai/mcp/releases/tag/v0.19.0) - 2026-12-08
 
 ### Added
