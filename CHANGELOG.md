@@ -1,5 +1,13 @@
 # Changelog
 
+## [v0.20.0](https://github.com/runapi-ai/mcp/releases/tag/v0.20.0) - 2026-12-22
+
+### Added
+- Add GLM-5.4, MiniMax-M4 and Qwen4-Max text model discovery with Chat Completions and basic text compatibility protocols.
+- Add pinned deepseek-v4.1-flash-1214 discovery across all four compatibility protocols.
+- Use midjourney-v8.2 for standard fast image generation with optional prompt translation and split images.
+
+
 ## [v0.19.1](https://github.com/runapi-ai/mcp/releases/tag/v0.19.1) - 2026-12-17
 
 ### Added
