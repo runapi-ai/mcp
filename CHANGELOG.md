@@ -1,5 +1,11 @@
 # Changelog
 
+## [v0.20.1](https://github.com/runapi-ai/mcp/releases/tag/v0.20.1) - 2026-12-28
+
+### Changed
+- Stop advertising all eight retired Producer FUZZ models as callable and include retirement metadata.
+
+
 ## [v0.20.0](https://github.com/runapi-ai/mcp/releases/tag/v0.20.0) - 2026-12-22
 
 ### Added

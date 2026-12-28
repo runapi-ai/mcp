@@ -8454,295 +8454,6 @@
         }
       }
     },
-    "producer/text-to-music": {
-      "model": "Producer",
-      "endpoint": "text_to_music",
-      "task_type": "asynchronous",
-      "models": [
-        "fuzz-0.8",
-        "fuzz-1.0",
-        "fuzz-1.0-pro",
-        "fuzz-1.1",
-        "fuzz-1.1-pro",
-        "fuzz-2.0",
-        "fuzz-2.0-pro",
-        "fuzz-2.0-raw"
-      ],
-      "fields_by_model": {
-        "fuzz-0.8": {
-          "model": {
-            "type": "string",
-            "required": true,
-            "description": "Model slug."
-          },
-          "vocal_mode": {
-            "type": "string",
-            "enum": [
-              "exact_lyrics",
-              "instrumental"
-            ],
-            "required": true,
-            "description": "Vocal generation mode."
-          },
-          "prompt": {
-            "type": "string",
-            "max": 200,
-            "length": true,
-            "description": "Music style and production brief."
-          },
-          "lyrics": {
-            "type": "string",
-            "description": "Exact lyrics to sing."
-          },
-          "title": {
-            "type": "string",
-            "description": "Music title."
-          },
-          "callback_url": {
-            "type": "string",
-            "description": "Webhook URL for async notifications."
-          }
-        },
-        "fuzz-1.0": {
-          "model": {
-            "type": "string",
-            "required": true,
-            "description": "Model slug."
-          },
-          "vocal_mode": {
-            "type": "string",
-            "enum": [
-              "exact_lyrics",
-              "instrumental"
-            ],
-            "required": true,
-            "description": "Vocal generation mode."
-          },
-          "prompt": {
-            "type": "string",
-            "max": 200,
-            "length": true,
-            "description": "Music style and production brief."
-          },
-          "lyrics": {
-            "type": "string",
-            "description": "Exact lyrics to sing."
-          },
-          "title": {
-            "type": "string",
-            "description": "Music title."
-          },
-          "callback_url": {
-            "type": "string",
-            "description": "Webhook URL for async notifications."
-          }
-        },
-        "fuzz-1.0-pro": {
-          "model": {
-            "type": "string",
-            "required": true,
-            "description": "Model slug."
-          },
-          "vocal_mode": {
-            "type": "string",
-            "enum": [
-              "exact_lyrics",
-              "instrumental"
-            ],
-            "required": true,
-            "description": "Vocal generation mode."
-          },
-          "prompt": {
-            "type": "string",
-            "max": 200,
-            "length": true,
-            "description": "Music style and production brief."
-          },
-          "lyrics": {
-            "type": "string",
-            "description": "Exact lyrics to sing."
-          },
-          "title": {
-            "type": "string",
-            "description": "Music title."
-          },
-          "callback_url": {
-            "type": "string",
-            "description": "Webhook URL for async notifications."
-          }
-        },
-        "fuzz-1.1": {
-          "model": {
-            "type": "string",
-            "required": true,
-            "description": "Model slug."
-          },
-          "vocal_mode": {
-            "type": "string",
-            "enum": [
-              "exact_lyrics",
-              "instrumental"
-            ],
-            "required": true,
-            "description": "Vocal generation mode."
-          },
-          "prompt": {
-            "type": "string",
-            "max": 200,
-            "length": true,
-            "description": "Music style and production brief."
-          },
-          "lyrics": {
-            "type": "string",
-            "description": "Exact lyrics to sing."
-          },
-          "title": {
-            "type": "string",
-            "description": "Music title."
-          },
-          "callback_url": {
-            "type": "string",
-            "description": "Webhook URL for async notifications."
-          }
-        },
-        "fuzz-1.1-pro": {
-          "model": {
-            "type": "string",
-            "required": true,
-            "description": "Model slug."
-          },
-          "vocal_mode": {
-            "type": "string",
-            "enum": [
-              "exact_lyrics",
-              "instrumental"
-            ],
-            "required": true,
-            "description": "Vocal generation mode."
-          },
-          "prompt": {
-            "type": "string",
-            "max": 200,
-            "length": true,
-            "description": "Music style and production brief."
-          },
-          "lyrics": {
-            "type": "string",
-            "description": "Exact lyrics to sing."
-          },
-          "title": {
-            "type": "string",
-            "description": "Music title."
-          },
-          "callback_url": {
-            "type": "string",
-            "description": "Webhook URL for async notifications."
-          }
-        },
-        "fuzz-2.0": {
-          "model": {
-            "type": "string",
-            "required": true,
-            "description": "Model slug."
-          },
-          "vocal_mode": {
-            "type": "string",
-            "enum": [
-              "exact_lyrics",
-              "instrumental"
-            ],
-            "required": true,
-            "description": "Vocal generation mode."
-          },
-          "prompt": {
-            "type": "string",
-            "max": 200,
-            "length": true,
-            "description": "Music style and production brief."
-          },
-          "lyrics": {
-            "type": "string",
-            "description": "Exact lyrics to sing."
-          },
-          "title": {
-            "type": "string",
-            "description": "Music title."
-          },
-          "callback_url": {
-            "type": "string",
-            "description": "Webhook URL for async notifications."
-          }
-        },
-        "fuzz-2.0-pro": {
-          "model": {
-            "type": "string",
-            "required": true,
-            "description": "Model slug."
-          },
-          "vocal_mode": {
-            "type": "string",
-            "enum": [
-              "exact_lyrics",
-              "instrumental"
-            ],
-            "required": true,
-            "description": "Vocal generation mode."
-          },
-          "prompt": {
-            "type": "string",
-            "max": 200,
-            "length": true,
-            "description": "Music style and production brief."
-          },
-          "lyrics": {
-            "type": "string",
-            "description": "Exact lyrics to sing."
-          },
-          "title": {
-            "type": "string",
-            "description": "Music title."
-          },
-          "callback_url": {
-            "type": "string",
-            "description": "Webhook URL for async notifications."
-          }
-        },
-        "fuzz-2.0-raw": {
-          "model": {
-            "type": "string",
-            "required": true,
-            "description": "Model slug."
-          },
-          "vocal_mode": {
-            "type": "string",
-            "enum": [
-              "exact_lyrics",
-              "instrumental"
-            ],
-            "required": true,
-            "description": "Vocal generation mode."
-          },
-          "prompt": {
-            "type": "string",
-            "max": 200,
-            "length": true,
-            "description": "Music style and production brief."
-          },
-          "lyrics": {
-            "type": "string",
-            "description": "Exact lyrics to sing."
-          },
-          "title": {
-            "type": "string",
-            "description": "Music title."
-          },
-          "callback_url": {
-            "type": "string",
-            "description": "Webhook URL for async notifications."
-          }
-        }
-      }
-    },
     "qwen-2/edit-image": {
       "model": "Qwen 2",
       "endpoint": "edit_image",
@@ -15404,6 +15115,43 @@
         {
           "id": "luma-modify-video",
           "retired_at": "2026-10-14T00:00:00Z"
+        }
+      ]
+    },
+    "producer": {
+      "provider": "Producer",
+      "versions": [
+        {
+          "id": "fuzz-0.8",
+          "retired_at": "2026-12-14T00:00:00Z"
+        },
+        {
+          "id": "fuzz-1.0",
+          "retired_at": "2026-12-14T00:00:00Z"
+        },
+        {
+          "id": "fuzz-1.0-pro",
+          "retired_at": "2026-12-14T00:00:00Z"
+        },
+        {
+          "id": "fuzz-1.1",
+          "retired_at": "2026-12-14T00:00:00Z"
+        },
+        {
+          "id": "fuzz-1.1-pro",
+          "retired_at": "2026-12-14T00:00:00Z"
+        },
+        {
+          "id": "fuzz-2.0",
+          "retired_at": "2026-12-14T00:00:00Z"
+        },
+        {
+          "id": "fuzz-2.0-pro",
+          "retired_at": "2026-12-14T00:00:00Z"
+        },
+        {
+          "id": "fuzz-2.0-raw",
+          "retired_at": "2026-12-14T00:00:00Z"
         }
       ]
     }
