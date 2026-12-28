@@ -13,6 +13,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue?style=flat-square" alt="Apache-2.0 license"></a>
   <img src="https://img.shields.io/badge/Type-MCP_Server-blue?style=flat-square" alt="MCP Server">
   <img src="https://img.shields.io/badge/Models-160+-green?style=flat-square" alt="160+ models">
+  <a href="https://www.tensorblock.co/mcp/servers/github-runapi-ai-mcp-953c7c77"><img src="https://mcp-index.tensorblock.co/v1/servers/github-runapi-ai-mcp-953c7c77/badge.svg" alt="Indexed on TensorBlock MCP Index" /></a>
 </p>
 
 <p align="center">
